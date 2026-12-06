@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub: Getting Started</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A self-paced walk through Hub 3.2 for iPhone: Summary, Outlook and Browse, the Home, Finance and Health areas, the loan rate check, move-in shopping, Ask Hub, Siri, widgets and a monthly routine.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root {
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #e9e9ee;
+  --text: #1c1c1e;
+  --muted: #55555c;
+  --line: #d1d1d6;
+  --accent: #0a5bc4;
+  --accent-soft: #e3edfb;
+  --try-bg: #e6f4ea;
+  --try-text: #17602f;
+  --new-bg: #fdeee0;
+  --new-text: #8a3f00;
+  --home: #0b7a80;
+  --finance: #4c45c4;
+  --health: #c0245e;
+  --check: #1e7a3c;
+  --focus: #0a5bc4;
+  --radius: 14px;
+  --bar-bg: rgba(242, 242, 247, 0.92);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --text: #f2f2f7;
+    --muted: #a7a7ae;
+    --line: #3a3a3c;
+    --accent: #6cb2ff;
+    --accent-soft: #14253d;
+    --try-bg: #12291a;
+    --try-text: #7fd89c;
+    --new-bg: #33220f;
+    --new-text: #ffb870;
+    --home: #4fd0d6;
+    --finance: #a39dff;
+    --health: #ff7aab;
+    --check: #5fd68a;
+    --focus: #6cb2ff;
+    --bar-bg: rgba(0, 0, 0, 0.9);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 30; background: var(--surface); color: var(--accent); padding: .6rem 1rem; border-radius: 10px; }
+.skip:focus { left: 16px; top: 8px; }
+
+/* Sticky bar: contents and progress */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-inner { max-width: 44rem; margin: 0 auto; padding: .5rem 16px; display: flex; align-items: center; gap: .75rem; }
+.toc { position: static; }
+.toc > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  min-height: 44px; display: inline-flex; align-items: center; gap: .4rem;
+  padding: 0 .9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  font-weight: 600; font-size: .95rem; color: var(--text);
+}
+.toc > summary::-webkit-details-marker { display: none; }
+.toc > summary::after { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .15rem; }
+.toc[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.toc nav {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: min(70vh, 34rem); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 24px rgba(0,0,0,.12);
+}
+.toc ol { list-style: none; margin: 0 auto; padding: .4rem 16px 1rem; max-width: 44rem; }
+.toc li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 44px; padding: .25rem 0; border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none;
+}
+.toc li:last-child a { border-bottom: 0; }
+.toc li a .state { flex: 0 0 auto; font-size: .85rem; color: var(--muted); }
+.toc li a.is-done .state { color: var(--check); font-weight: 600; }
+.progress { flex: 1 1 auto; min-width: 0; }
+.progress p { margin: 0 0 .25rem; font-size: .9rem; color: var(--muted); text-align: right; }
+.progress p strong { color: var(--text); }
+.meter { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--check); border-radius: 999px; transition: width .2s ease; }
+
+/* Page */
+main, .top, footer { max-width: 44rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.top { padding-top: 1.75rem; padding-bottom: .5rem; }
+.top h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -0.01em; }
+.lead { font-size: 1.1rem; margin: .4rem 0 .8rem; }
+.meta { color: var(--muted); font-size: .95rem; margin: .3rem 0; }
+.storage-note { display: none; color: var(--muted); font-size: .95rem; }
+.no-storage .storage-note { display: block; }
+
+section { margin: 2.25rem 0; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.1rem 1.2rem; margin: 1rem 0; }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+h2 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 .4rem; }
+p { margin: .55rem 0; }
+ul, ol { padding-left: 1.3rem; margin: .5rem 0; }
+li { margin: .3rem 0; }
+.ui { font-weight: 600; }
+.say { font-weight: 600; }
+.muted { color: var(--muted); }
+
+.area { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .2rem; }
+.area.home { color: var(--home); }
+.area.finance { color: var(--finance); }
+.area.health { color: var(--health); }
+.badge-new { display: inline-block; vertical-align: middle; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--new-bg); color: var(--new-text); margin-left: .35rem; }
+
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.head > :first-child { min-width: 0; }
+.tick { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .75rem; margin-top: -.35rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: .9rem; font-weight: 600; cursor: pointer; color: var(--text); }
+.tick:has(input:checked) { border-color: var(--check); color: var(--check); }
+input[type="checkbox"] { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--check); flex: 0 0 auto; }
+
+.route { margin: .6rem 0; font-size: .95rem; }
+.route b { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; }
+.try { background: var(--try-bg); border-radius: 12px; padding: .7rem .9rem; margin: .9rem 0 0; }
+.try b { color: var(--try-text); margin-right: .3rem; }
+.note { background: var(--accent-soft); border-radius: 12px; padding: .7rem .9rem; margin: .9rem 0; }
+
+.shots { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 1rem 0 .4rem; }
+.shot { margin: 0; flex: 0 1 260px; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--surface-2); }
+.shot figcaption { font-size: .88rem; color: var(--muted); margin-top: .4rem; text-align: center; }
+
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; background: var(--surface); border-radius: var(--radius); padding: .85rem 1rem .9rem 3.4rem; margin: .7rem 0; }
+ol.steps > li::before {
+  content: counter(step); position: absolute; left: 1rem; top: .95rem;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .95rem; line-height: 1.75rem; text-align: center;
+}
+.step-head { display: flex; align-items: flex-start; gap: .6rem; }
+.step-head label { font-weight: 600; cursor: pointer; padding-top: .05rem; }
+.step-head input { margin-top: .15rem; }
+ol.steps p { margin: .35rem 0 0; }
+
+dl.terms { margin: .6rem 0; }
+dl.terms dt { font-weight: 700; margin-top: .7rem; }
+dl.terms dd { margin: .15rem 0 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .5rem; border-bottom: 1px solid var(--line); }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+td.taps { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+th.taps { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+@media (max-width: 34rem) {
+  table.where thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.where, table.where tbody, table.where tr, table.where td { display: block; }
+  table.where tr { position: relative; padding: .6rem 3.2rem .6rem 0; border-bottom: 1px solid var(--line); }
+  table.where tr:last-child { border-bottom: 0; }
+  table.where td { border: 0; padding: .1rem 0; }
+  table.where td.q { font-weight: 600; }
+  table.where td.r { color: var(--muted); }
+  table.where td.taps { position: absolute; right: 0; top: .6rem; }
+  table.where td.taps::after { content: " taps"; font-weight: 400; color: var(--muted); font-size: .85rem; }
+  table.where td.taps.one::after { content: " tap"; }
+  table.where td.taps.zero::after { content: " taps"; }
+}
+table.phrases td:first-child { font-weight: 600; width: 46%; }
+@media (max-width: 34rem) {
+  table.phrases thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.phrases, table.phrases tbody, table.phrases tr, table.phrases td { display: block; width: auto; }
+  table.phrases tr { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  table.phrases tr:last-child { border-bottom: 0; }
+  table.phrases td, table.phrases td:first-child { border: 0; padding: .1rem 0; width: auto; }
+}
+
+.reset { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: .95rem; cursor: pointer; }
+footer { padding-top: 1rem; padding-bottom: 3rem; color: var(--muted); font-size: .95rem; }
+footer p { margin: .5rem 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the walk-through</a>
+
+<header class="bar">
+  <div class="bar-inner">
+    <details class="toc" id="toc">
+      <summary>Contents</summary>
+      <nav aria-label="Contents">
+        <ol>
+          <li><a href="#what"><span>What Hub is</span></a></li>
+          <li><a href="#first" data-group="first"><span>Your first ten minutes</span><span class="state"></span></a></li>
+          <li><a href="#summary" data-group="summary"><span>Summary</span><span class="state"></span></a></li>
+          <li><a href="#outlook" data-group="outlook"><span>Outlook</span><span class="state"></span></a></li>
+          <li><a href="#browse" data-group="browse"><span>Browse</span><span class="state"></span></a></li>
+          <li><a href="#home" data-group="home"><span>Home</span><span class="state"></span></a></li>
+          <li><a href="#finance" data-group="finance"><span>Finance</span><span class="state"></span></a></li>
+          <li><a href="#health" data-group="health"><span>Health</span><span class="state"></span></a></li>
+          <li><a href="#move-in" data-group="move-in"><span>Move-in list</span><span class="state"></span></a></li>
+          <li><a href="#ask-hub" data-group="ask-hub"><span>Ask Hub</span><span class="state"></span></a></li>
+          <li><a href="#siri" data-group="siri"><span>Siri and Shortcuts</span><span class="state"></span></a></li>
+          <li><a href="#widgets" data-group="widgets"><span>Widgets</span><span class="state"></span></a></li>
+          <li><a href="#ipad" data-group="ipad"><span>iPad</span><span class="state"></span></a></li>
+          <li><a href="#guide" data-group="guide"><span>The Guide and the tour</span><span class="state"></span></a></li>
+          <li><a href="#routine" data-group="routine"><span>A monthly routine</span><span class="state"></span></a></li>
+          <li><a href="#where"><span>Where is it?</span></a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="progress">
+      <p id="progress-text" aria-live="polite"><strong id="done-count">0</strong> of <span id="total-count">0</span> done</p>
+      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="top">
+  <h1>Getting started with Hub</h1>
+  <p class="lead">Hub is an iPhone app that keeps a house purchase, the money around it and a 100-day health sprint in one place. Work through this page at your own pace: tick each part once you have tried it in the app.</p>
+  <p class="meta">Written for Hub 3.2, build 29. Every picture shows made-up demo data.</p>
+  <p class="meta">Your ticks are kept in this browser on this device, so you can come back over a few days.</p>
+  <p class="storage-note">This browser is not keeping ticks, so they will be cleared when you leave the page.</p>
+</div>
+
+<main id="main">
+
+<!-- ================================================================ WHAT -->
+<section id="what" aria-labelledby="h-what">
+  <div class="card">
+    <h2 id="h-what">What Hub is</h2>
+    <p>Hub keeps your plan on your iPhone. Its figures are your own records and scenarios, never advice, and a figure Hub does not have reads <span class="ui">Not set</span>; it is never counted as zero.</p>
+    <dl class="terms">
+      <dt>Three tabs</dt>
+      <dd><span class="ui">Summary</span> gathers what matters today from every area, <span class="ui">Outlook</span> shows the long run, and <span class="ui">Browse</span> lists every page by area.</dd>
+      <dt>Three areas</dt>
+      <dd><span class="ui">Home</span> is the house after registration: status, documents, the loan, construction, to-dos, handover and move-in shopping. <span class="ui">Finance</span> holds the money roadmap, the home loan, cards and rewards, and holdings. <span class="ui">Health</span> runs a 100-day sprint with checkpoints and a week plan.</dd>
+      <dt>The sparkle</dt>
+      <dd>The sparkle at the top right of Summary and the area pages opens <span class="ui">Ask Hub</span>, which answers questions about that page.</dd>
+    </dl>
+    <p class="note"><span class="ui">Hub</span> is the app. <span class="ui">Your hub</span> is a hub server you host, which the app can connect to for Ask Hub, move-in research, card statements and card rules. Without it, Apple's on-device model answers Ask Hub. The page that sets it up is called <span class="ui">Hub connection</span>.</p>
+  </div>
+</section>
+
+<!-- ================================================================ FIRST TEN MINUTES -->
+<section id="first" aria-labelledby="h-first">
+  <h2 id="h-first">Your first ten minutes</h2>
+  <p>Eight short steps. Each one takes a minute or two and changes nothing in your plan unless the step says so.</p>
+  <ol class="steps">
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-1" data-tick="first-1" data-group="first"><label for="c-first-1">Read the chips on Summary</label></div>
+      <p>Open Hub on <span class="ui">Summary</span>. Each chip at the top shows one figure. Tap <span class="ui">Finance</span> to swap the page below it, then the first chip, <span class="ui">Overview</span>, to come back.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-2" data-tick="first-2" data-group="first"><label for="c-first-2">Deal with the alert</label></div>
+      <p>If a <span class="ui">Needs attention</span> card shows under the chips, read it. Tap it to deal with it, or tap the cross to dismiss it. Summary shows at most one alert at a time.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-3" data-tick="first-3" data-group="first"><label for="c-first-3">Look at Outlook</label></div>
+      <p>Tap <span class="ui">Outlook</span> in the tab bar. Each petal of the flower is one area. Scroll down and read the one-line reason beside each area.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-4" data-tick="first-4" data-group="first"><label for="c-first-4">Find a page in Browse</label></div>
+      <p>Tap <span class="ui">Browse</span> and type <span class="say">EMI</span> in the search field. Clear it, then tap <span class="ui">Home</span> above its tiles to open the Home overview.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-5" data-tick="first-5" data-group="first"><label for="c-first-5">Ask one question</label></div>
+      <p>Go back to Summary and tap the sparkle. Tap <span class="say">What needs me this week?</span> and see who answered.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-6" data-tick="first-6" data-group="first"><label for="c-first-6">Put your name on the avatar</label></div>
+      <p>Tap the round avatar at the top right and type your name in <span class="ui">Your name</span>. It shows as initials on the avatar and stays on this device.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-7" data-tick="first-7" data-group="first"><label for="c-first-7">Check the loan rate once</label></div>
+      <p>Open <span class="ui">Browse &rsaquo; Loan &amp; draws</span>, scroll to <span class="ui">Loan rate</span> and tap <span class="ui">Check the rate</span>. Tap <span class="ui">No change</span> if your lender's rate is the same. This step records a check in your plan.</p>
+    </li>
+    <li>
+      <div class="step-head"><input type="checkbox" id="c-first-8" data-tick="first-8" data-group="first"><label for="c-first-8">Take the tour</label></div>
+      <p>Tap the avatar, then <span class="ui">Take the Tour</span> under Help, then <span class="ui">The whole tour</span>. It moves between pages on your own plan and never changes anything.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================================================================ SUMMARY -->
+<section id="summary" aria-labelledby="h-summary">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-summary">Summary</h2>
+      <label class="tick"><input type="checkbox" data-tick="summary" data-group="summary"><span><span class="vh">Summary: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>The first tab. Hub opens on it.</p>
+    <p>Summary gathers what matters from every area on one page. From the top: the chips (Overview, Home, Finance, Health and Move-in), at most one alert, Pinned, Up Next, Highlights and Suggestions.</p>
+    <p>Pinned cards show the figures you want every day; tap one to open its page. Up Next lists dated items from every area for the next 14 days. Highlights are short sentences with a small chart, built by fixed rules from your own data.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/summary-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/summary-top-light.jpg" width="360" height="681" alt="Summary with the chips at the top, a Needs attention card about cash dipping below the reserve floor, and pinned cards for the sprint day, the next house step and the cash low point." loading="lazy" decoding="async"></picture><figcaption>The chips, the alert and Pinned</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/summary-upnext-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/summary-upnext-light.jpg" width="360" height="783" alt="Summary scrolled to Up Next, listing a weigh-in checkpoint, an open house question, a to-do, a salary and a loan draw with their dates." loading="lazy" decoding="async"></picture><figcaption>Up Next: the next 14 days</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap <span class="ui">Edit</span> beside Pinned, move a card, and tap Done. <span class="ui">Restore Default Pins</span> in the same editor puts back the starting set.</p>
+  </div>
+</section>
+
+<!-- ================================================================ OUTLOOK -->
+<section id="outlook" aria-labelledby="h-outlook">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-outlook">Outlook</h2>
+      <label class="tick"><input type="checkbox" data-tick="outlook" data-group="outlook"><span><span class="vh">Outlook: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>The middle tab. 1 tap.</p>
+    <p>Outlook rates House, Cash, Loan, Health and Move-in by fixed rules over your plan, with no score and no AI. Each area gets one word and one sentence saying why, and the same plan always gives the same answer.</p>
+    <p>The flower has one petal per area in its colour. A solid petal filling the whole petal is on track, about two thirds is watch, and less than half is behind. An outline alone means Not set.</p>
+    <dl class="terms">
+      <dt>On track</dt>
+      <dd>Nothing needs you: for example, cash stays at or above your reserve floor, or the repayment plan clears the loan by your debt-free goal.</dd>
+      <dt>Watch</dt>
+      <dd>Something is unknown or coming due: a loan draw not confirmed, an open question, a month with an amount that is not known, an overdue checkpoint, a loan rate not checked for over a month, or items still to buy in the last 60 days before possession.</dd>
+      <dt>Behind</dt>
+      <dd>The plan misses: cash dips under the floor, the loan clears after your goal, the possession target has passed, or possession has passed with items still open. Health is never Behind, because Hub does not measure health outcomes.</dd>
+      <dt>Not set</dt>
+      <dd>Hub lacks the figure the rule needs, such as a debt-free goal.</dd>
+    </dl>
+    <p>The <span class="ui">Debt-free</span> chip compares the month your repayment plan clears the loan with your goal month; a minus means you are ahead of the goal. Below the ring, <span class="ui">Bringing It Closer</span> and <span class="ui">Pushing It Out</span> list what moves the date.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/outlook-flower-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/outlook-flower-light.jpg" width="360" height="783" alt="Outlook&#x27;s Overview: a five-petal flower, one petal per area, with a headline saying which areas need attention." loading="lazy" decoding="async"></picture><figcaption>Overview: one petal per area</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/outlook-debtfree-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/outlook-debtfree-light.jpg" width="360" height="783" alt="Outlook&#x27;s Debt-free page: a ring showing months ahead of or behind the goal, with the payoff month and the goal month." loading="lazy" decoding="async"></picture><figcaption>Debt-free against your goal</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap an area in the list under the flower. It opens the page that area's verdict comes from.</p>
+  </div>
+</section>
+
+<!-- ================================================================ BROWSE -->
+<section id="browse" aria-labelledby="h-browse">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-browse">Browse</h2>
+      <label class="tick"><input type="checkbox" data-tick="browse" data-group="browse"><span><span class="vh">Browse: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>The last tab. 1 tap.</p>
+    <p>Browse lists every page by area, each category in its own colour. Tap an area's name, such as <span class="ui">Home</span>, for that area's overview, or a tile to open one category.</p>
+    <p>The search field at the top finds categories, tools and Guide topics. Quick Log, near the top, holds the things you record often, and <span class="ui">Show All Tools</span> at the bottom lists every screen from A to Z.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/browse-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/browse-top-light.jpg" width="360" height="783" alt="Browse with the Search Hub field, Quick Log, the How to use Hub row and the Home area header." loading="lazy" decoding="async"></picture><figcaption>Search, Quick Log and the Guide</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/browse-tiles-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/browse-tiles-light.jpg" width="360" height="783" alt="Browse scrolled to the coloured category tiles for Home and Finance." loading="lazy" decoding="async"></picture><figcaption>Each category in its own colour</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Type a word you would use for a page, such as <span class="say">statement</span> or <span class="say">weight</span>, and see where it leads.</p>
+  </div>
+</section>
+
+<!-- ================================================================ HOME -->
+<section id="home" aria-labelledby="h-home">
+  <div class="card">
+    <span class="area home">Area</span>
+    <div class="head">
+      <h2 id="h-home">Home</h2>
+      <label class="tick"><input type="checkbox" data-tick="home" data-group="home"><span><span class="vh">Home overview: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Home. 2 taps.</p>
+    <p>The top card shows each phase of the house, from purchase to repayment, and which one is current. <span class="ui">Now</span> shows the next house step, the loan drawn, construction paid and days to possession; <span class="ui">Coming up</span> lists dated house items for the next 30 days.</p>
+    <p>The categories below open each part of the house record. Handover, among them, holds the possession checklist, repairs and furniture.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/home-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/home-top-light.jpg" width="360" height="783" alt="The Home overview: a House status card with a five-step phase track, an Overdue card listing three items past their date, and the next house step." loading="lazy" decoding="async"></picture><figcaption>The phase track and what is overdue</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/home-now-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/home-now-light.jpg" width="360" height="783" alt="The Home overview scrolled to Now and Coming up: loan drawn, construction paid, days to possession and the next dated items." loading="lazy" decoding="async"></picture><figcaption>Now and Coming up</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap the top card for the phases, key dates and open questions.</p>
+  </div>
+
+  <div class="card" id="home-status">
+    <div class="head">
+      <h3>Status and to-dos</h3>
+      <label class="tick"><input type="checkbox" data-tick="home-status" data-group="home"><span><span class="vh">Status and to-dos: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; House status, or Browse &rsaquo; To-dos. 2 taps.</p>
+    <p>House status lists the phases, the key dates and the open questions; tap a question's circle once it is answered. To-dos are listed by due date: tap the circle to tick one done, or the row to change its date or add notes. A to-do linked to Reminders moves its reminder with it.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/status-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/status-light.jpg" width="360" height="783" alt="House status with the phases Purchase, Loan, Construction, Handover and Repayment, each with its status and date." loading="lazy" decoding="async"></picture><figcaption>House status</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/todos-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/todos-light.jpg" width="360" height="783" alt="To-dos grouped as Overdue and Upcoming, each with its due date." loading="lazy" decoding="async"></picture><figcaption>To-dos by due date</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Open a to-do and change its date. A tick is your own record that something is done, not proof by itself.</p>
+  </div>
+
+  <div class="card" id="home-loan">
+    <div class="head">
+      <h3>Loan and draws</h3>
+      <label class="tick"><input type="checkbox" data-tick="home-loan" data-group="home"><span><span class="vh">Loan and draws: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Loan &amp; draws. 2 taps.</p>
+    <p>Draws lists each release of the loan as drawn, planned or not confirmed, and <span class="ui">Drawn</span> adds up only the draws you marked drawn. Tap <span class="ui">Mark as Drawn</span> once the bank's message or statement shows a release.</p>
+    <p>Under <span class="ui">Loan account</span>, tap <span class="ui">Add a month's interest</span> when the statement shows it, and tap a month to mark it paid. Marking it paid records the payment; it does not make one.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/loan-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/loan-top-light.jpg" width="360" height="783" alt="Loan &amp;amp; draws: the amount drawn against the amount sanctioned, a chart of draws over time, and the list of draws with their status." loading="lazy" decoding="async"></picture><figcaption>Drawn against sanctioned</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/loan-account-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/loan-account-light.jpg" width="360" height="783" alt="The Loan account card with the outstanding balance from the last statement, and each month&#x27;s interest marked paid or not paid yet." loading="lazy" decoding="async"></picture><figcaption>Each month's interest</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap a month under Loan account to see what it records, then tap Cancel.</p>
+  </div>
+
+  <div class="card" id="home-rate">
+    <div class="head">
+      <h3>The loan rate check <span class="badge-new">New in build 29</span></h3>
+      <label class="tick"><input type="checkbox" data-tick="home-rate" data-group="home"><span><span class="vh">The loan rate check: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Loan &amp; draws &rsaquo; Loan rate &rsaquo; Check the rate. 3 taps.</p>
+    <p>A floating-rate loan can change without notice, so check the rate with your lender once a month. In the Loan rate sheet, <span class="ui">No change</span> records today as checked. If the rate moved, enter the new rate and the day it applies from, then tap <span class="ui">Save</span>; Save stays off, with the reason shown, until both are valid.</p>
+    <p>The page then shows the rate in force with <span class="ui">Sanctioned at</span> under it, and <span class="ui">Rate history</span> lists the sanction's rate and each change. <span class="ui">Edit</span> on Rate history opens the sheet, where you can swipe a change recorded by mistake and delete it after a confirmation.</p>
+    <p>Once a check or a change is on record, the row reads <span class="ui">Rate check due</span> after a month without one, and Outlook's Loan turns to Watch until you check again.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/rate-sheet-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/rate-sheet-light.jpg" width="360" height="783" alt="The Loan rate sheet: the rate in force, the date it applies since, Last checked, a No change button, and a Record a change form with From, New rate and Note fields." loading="lazy" decoding="async"></picture><figcaption>No change, or record a change</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/rate-history-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/rate-history-light.jpg" width="360" height="783" alt="Loan &amp;amp; draws with the Loan rate section showing the date the rate was checked, and Rate history listing the sanction&#x27;s rate and one later change." loading="lazy" decoding="async"></picture><figcaption>Rate checked and Rate history</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap <span class="ui">Check the rate</span>, then <span class="ui">No change</span>, and see Rate checked show today's date.</p>
+  </div>
+
+  <div class="card" id="home-schedule">
+    <div class="head">
+      <h3>The repayment table</h3>
+      <label class="tick"><input type="checkbox" data-tick="home-schedule" data-group="home"><span><span class="vh">The repayment table: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Loan &amp; draws &rsaquo; Bank's repayment schedule. 3 taps.</p>
+    <p>The repayment schedule is the bank's table month by month: the interest added while EMIs have not started, then each EMI. Each row uses the rate in force on its date.</p>
+    <p>When a recorded rate change applies, the EMI stays as sanctioned: the table runs longer after a rise and ends sooner after a cut. A note at the top says when it now ends against the tenure, and the EMI that would keep the original end date.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/schedule-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/schedule-light.jpg" width="360" height="783" alt="The Repayment schedule: the amount due when EMIs start, totals, and a note that the EMI stays the same after the rate change so the table now ends 26 months later, with the EMI that would keep the original end." loading="lazy" decoding="async"></picture><figcaption>The note on the new end date</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Scroll to the month your EMIs start and compare its interest with the months before it.</p>
+  </div>
+
+  <div class="card" id="home-docs">
+    <div class="head">
+      <h3>Documents</h3>
+      <label class="tick"><input type="checkbox" data-tick="home-docs" data-group="home"><span><span class="vh">Documents: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Ownership &amp; documents. 2 taps.</p>
+    <p>Ownership lists the property facts, each with what it rests on: Document verified, Reported or Pending. Documents lists each paper with its status and where the original is kept; tap one to open it in Files or Photos, wherever it lives.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/ownership-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/ownership-light.jpg" width="360" height="783" alt="Ownership &amp;amp; documents: property facts marked Document verified, Reported or Pending, and the start of the documents list with references and file locations." loading="lazy" decoding="async"></picture><figcaption>Facts and the papers behind them</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Scroll to the end of the page and tap <span class="ui">Open Files</span>.</p>
+  </div>
+
+  <div class="card" id="home-payments">
+    <div class="head">
+      <h3>Payments</h3>
+      <label class="tick"><input type="checkbox" data-tick="home-payments" data-group="home"><span><span class="vh">Payments: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Construction &amp; payments. 2 taps.</p>
+    <p>Stages lists each construction stage with its amount, condition and status; tap a stage's status to change it as the site moves on. <span class="ui">Paid</span> adds up the payments marked paid. Planned payments are drawn lighter and are not added; tap a payment to edit it.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/construction-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/construction-light.jpg" width="360" height="783" alt="Construction &amp;amp; payments: the amount paid against the contract, a chart of paid and planned payments by month, and the latest site progress." loading="lazy" decoding="async"></picture><figcaption>Paid against the contract</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/stages-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/stages-light.jpg" width="360" height="783" alt="The construction stages with their amounts, conditions and statuses, and the first payment marked paid." loading="lazy" decoding="async"></picture><figcaption>Stages and payments</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap a stage's status to see the choices, then leave it as it is.</p>
+  </div>
+</section>
+
+<!-- ================================================================ FINANCE -->
+<section id="finance" aria-labelledby="h-finance">
+  <div class="card">
+    <span class="area finance">Area</span>
+    <div class="head">
+      <h2 id="h-finance">Finance</h2>
+      <label class="tick"><input type="checkbox" data-tick="finance" data-group="finance"><span><span class="vh">Finance overview: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Finance. 2 taps.</p>
+    <p><span class="ui">Now</span> shows the main money figures, such as the cash low point against your reserve floor. <span class="ui">Coming up</span> lists what is dated in the next 14 days, and <span class="ui">Not set</span> lists inputs Hub still needs. Tap any card or row to open its page.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/finance-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/finance-top-light.jpg" width="360" height="521" alt="The Finance overview with a Needs attention card about cash dipping below the reserve floor, and the cash low point card." loading="lazy" decoding="async"></picture><figcaption>The cash low point</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap the cash low point card to open the money roadmap behind it.</p>
+  </div>
+
+  <div class="card" id="finance-loan">
+    <div class="head">
+      <h3>Payoff plan and debt-free goal</h3>
+      <label class="tick"><input type="checkbox" data-tick="finance-loan" data-group="finance"><span><span class="vh">Payoff plan and debt-free goal: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Home loan. 2 taps.</p>
+    <p><span class="ui">Debt-free by</span> compares the month your payoff plan clears the loan with your goal. Tap the goal card to set the debt-free month and year, or to turn the goal off. Tools hold the repayment planner, the offset calculator and the bank comparison.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/payoff-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/payoff-light.jpg" width="360" height="466" alt="Home loan: the debt-free month on the current plan, how far it beats the goal, and a chart of the loan balance over time." loading="lazy" decoding="async"></picture><figcaption>Debt-free by plan</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Set a goal month on the goal card, then look at Outlook's Debt-free chip.</p>
+  </div>
+
+  <div class="card" id="finance-roadmap">
+    <div class="head">
+      <h3>Money roadmap</h3>
+      <label class="tick"><input type="checkbox" data-tick="finance-roadmap" data-group="finance"><span><span class="vh">Money roadmap: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Money roadmap. 2 taps.</p>
+    <p>The roadmap charts your cash month by month against the reserve floor and lists dated money items, with anything overdue at the top. Tap an item to <span class="ui">Mark done</span>, <span class="ui">Skip</span>, or move it <span class="ui">Back to planned</span>. <span class="ui">Add alerts to Reminders</span> shows a preview first; nothing is written until you apply it.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/roadmap-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/roadmap-light.jpg" width="360" height="783" alt="Money roadmap: the lowest cash point and its date, a chart against the reserve floor, and two overdue items." loading="lazy" decoding="async"></picture><figcaption>The low point and what is overdue</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap an overdue item and mark it done or skipped, so the projection stays honest.</p>
+  </div>
+
+  <div class="card" id="finance-cards">
+    <div class="head">
+      <h3>Cards and rewards</h3>
+      <label class="tick"><input type="checkbox" data-tick="finance-cards" data-group="finance"><span><span class="vh">Cards and rewards: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Cards &amp; rewards. 2 taps.</p>
+    <p><span class="ui">Now</span> and <span class="ui">Coming up</span> show each card's statement and due dates. <span class="ui">Import statement</span> reads a card PDF on your iPhone, masks names and numbers, and sends only that text to your hub; check the rows against the printed total before you save.</p>
+    <p><span class="ui">Which card</span> suggests the best card for each kind of spend, and <span class="ui">Card rules</span> checks the issuers' published terms; nothing changes until you approve. <span class="ui">Dates to Reminders</span> previews due-date reminders before writing them.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/cards-tools-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/cards-tools-light.jpg" width="360" height="783" alt="The tools at the end of Cards &amp;amp; rewards: Card rules, Dates to Reminders and Hub connection, with the page&#x27;s own How to use this page text." loading="lazy" decoding="async"></picture><figcaption>The card tools</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Open <span class="ui">Which card</span> and find the best card for one kind of spend you make often.</p>
+  </div>
+  <p class="muted">Holdings &amp; tax, the fourth Finance category, shows holdings at their market value and keeps each purchase as a tax lot.</p>
+</section>
+
+<!-- ================================================================ HEALTH -->
+<section id="health" aria-labelledby="h-health">
+  <div class="card">
+    <span class="area health">Area</span>
+    <div class="head">
+      <h2 id="h-health">Health</h2>
+      <label class="tick"><input type="checkbox" data-tick="health" data-group="health"><span><span class="vh">Health overview: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Health. 2 taps.</p>
+    <p>The top card shows the sprint day and how many days are left; tap it for the checkpoints. <span class="ui">Today</span> lists the next blocks from your week plan, the ones Calendar shows, and <span class="ui">Show All</span> opens the whole day.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/health-top-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/health-top-light.jpg" width="360" height="783" alt="The Health overview: sprint day 27 of 100 with its date range, the next block for today, the next checkpoint, and Tracked in your apps." loading="lazy" decoding="async"></picture><figcaption>The sprint clock</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Tap <span class="ui">Show All</span> beside Today to see the whole day by time.</p>
+  </div>
+
+  <div class="card" id="health-checkpoints">
+    <div class="head">
+      <h3>Sprint and checkpoints</h3>
+      <label class="tick"><input type="checkbox" data-tick="health-checkpoints" data-group="health"><span><span class="vh">Sprint and checkpoints: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Checkpoints. 2 taps.</p>
+    <p>Checkpoints lists the sprint's milestones by group; tick one when it is done. Clinical items carry a reminder to confirm them with your clinician. <span class="ui">Sprint start</span> restarts the sprint on a new day: the sheet opens on today, shows the new Day 100 before you continue, and your checkpoint history is kept.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/checkpoints-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/checkpoints-light.jpg" width="360" height="783" alt="Checkpoints: the sprint start and end, upcoming checkpoints with dates, one marked Confirm with your clinician, and a recorded one." loading="lazy" decoding="async"></picture><figcaption>Checkpoints</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/sprint-start-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/sprint-start-light.jpg" width="360" height="783" alt="The Sprint start sheet with the new start date, the Day 100 it gives, and the current start." loading="lazy" decoding="async"></picture><figcaption>Sprint start shows the new Day 100</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Open <span class="ui">Sprint start</span>, pick a date to see its Day 100, then tap Cancel.</p>
+  </div>
+
+  <div class="card" id="health-week">
+    <div class="head">
+      <h3>The week plan</h3>
+      <label class="tick"><input type="checkbox" data-tick="health-week" data-group="health"><span><span class="vh">The week plan: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Today. 2 taps.</p>
+    <p>Today lists the day's blocks by time: training, walks, care sessions and the weigh-in. Your Watch and Apple's apps record what you did, so there is nothing to tick here. Hub can put the week plan's blocks in Calendar from <span class="ui">Reminders &amp; calendars</span>; it shows a preview first and adds nothing until you tap Apply.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/today-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/today-light.jpg" width="360" height="783" alt="Today: the sprint day, then morning, afternoon and evening blocks with their times and lengths." loading="lazy" decoding="async"></picture><figcaption>The day by time</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Once the blocks are in Calendar, compare Today with the same day in Calendar.</p>
+  </div>
+
+  <div class="card" id="health-apps">
+    <div class="head">
+      <h3>What lives in Apple Health and Fitness</h3>
+      <label class="tick"><input type="checkbox" data-tick="health-apps" data-group="health"><span><span class="vh">What lives in Apple Health and Fitness: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Health, then Tracked in your apps. 2 taps.</p>
+    <p>Hub keeps the sprint clock, the checkpoints, the week plan and the plan text. Weight, body measurements, sleep, blood pressure and medicines live in Apple Health; rings, steps and workouts in Fitness; meals in your nutrition app. <span class="ui">Tracked in your apps</span>, on the Health page, opens the right app in one tap.</p>
+    <p class="try"><b>Try it</b>Tap <span class="ui">Weight &amp; body</span> under Tracked in your apps. It opens Health.</p>
+  </div>
+</section>
+
+<!-- ================================================================ MOVE-IN -->
+<section id="move-in" aria-labelledby="h-move-in">
+  <div class="card">
+    <span class="area home">Home</span>
+    <div class="head">
+      <h2 id="h-move-in">Move-in list</h2>
+      <label class="tick"><input type="checkbox" data-tick="move-in" data-group="move-in"><span><span class="vh">Move-in list: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; Move-in shopping. 2 taps.</p>
+    <p>Move-in shopping lists what to buy for the possession month, grouped by category, with the budget against what you chose. Tap an item to see its options, choose one, open the seller's page or mark it bought.</p>
+    <p>Tap <span class="ui">Add item</span>, type a name, pick a category, and add a budget and what it must fit if you know them. Research starts as soon as you save. With your hub connected, it reads sellers' pages and adds options with live prices. Without it, Apple's on-device model suggests options marked as having no live price, and those items are researched again once your hub connects.</p>
+    <p>A line under each new item says where its research stands. <span class="ui">Refresh prices</span> asks your hub to check the whole list, and each new price or option waits for your approval.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/movein-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/movein-light.jpg" width="360" height="783" alt="Move-in shopping: items grouped by category with their chosen options, prices and status." loading="lazy" decoding="async"></picture><figcaption>The list by category</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/movein-add-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/movein-add-light.jpg" width="360" height="783" alt="The Add item sheet with a name typed in, and fields for category, budget and what it must fit." loading="lazy" decoding="async"></picture><figcaption>Add item</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Add one thing you need and watch the line under it. You can also say <span class="say">Add an item to my move-in list in Hub</span>.</p>
+  </div>
+</section>
+
+<!-- ================================================================ ASK HUB -->
+<section id="ask-hub" aria-labelledby="h-ask-hub">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-ask-hub">Ask Hub</h2>
+      <label class="tick"><input type="checkbox" data-tick="ask-hub" data-group="ask-hub"><span><span class="vh">Ask Hub: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>The sparkle at the top right of Summary, the Home, Finance or Health overview, or Move-in shopping. 1 tap from Summary.</p>
+    <p>Ask Hub answers about the part of Hub you opened it from. Tap a question under <span class="ui">Try asking</span>, or type your own and tap <span class="ui">Send</span>; to dictate, use the keyboard's microphone.</p>
+    <p>Each answer says who answered. Your hub answers when it is connected and reachable; otherwise Apple's on-device model answers, from Hub's plan only, and cannot check prices or pages. If nothing can answer, Ask Hub shows <span class="ui">No answer</span> with the reason, and a link to Hub connection when your hub would help.</p>
+    <h3>Changes wait for your tap</h3>
+    <p>Ask for a change, such as moving a to-do to Friday, and it appears under <span class="ui">Suggested changes</span> as a card: what it acts on, what it is now and what it will become. Nothing changes until you tap <span class="ui">Apply</span>, and <span class="ui">Skip</span> leaves everything as it is. Apply runs on your iPhone, and a suggestion that fails Hub's checks is left out with a short line under the answer.</p>
+    <p>Ask Hub can create reminders and calendar events and move the ones Hub is linked to through its to-dos and checkpoints. It can also add a to-do, change its date or complete it, add a move-in item, and mark a month's loan interest paid, which records the payment and does not make one. Each page offers only the changes that fit it.</p>
+    <h3>What to ask</h3>
+    <ul>
+      <li>Summary: <span class="say">What needs me this week?</span>, <span class="say">What is overdue?</span></li>
+      <li>Home: <span class="say">Is any loan interest unpaid?</span>, <span class="say">Move the next follow-up to Friday</span></li>
+      <li>Finance: <span class="say">Which card payments are due soon?</span>, <span class="say">What money goes out in the next 30 days?</span></li>
+      <li>Health: <span class="say">When is the next checkpoint?</span>, <span class="say">Which day of the sprint is it?</span></li>
+      <li>Move-in: <span class="say">What's left to buy?</span>, <span class="say">How much of the budget is spent?</span></li>
+    </ul>
+    <p class="note">Ask Hub sends your question and a short text summary of that page to your hub, with account and card numbers cut to their last four digits. When the on-device model answers, both stay on your iPhone.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/askhub-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/askhub-light.jpg" width="360" height="783" alt="The Ask Hub sheet on Summary: three suggested questions under Try asking, the question that was sent, and an answer marked Apple Intelligence, on this iPhone, listing the day&#x27;s walks and care block." loading="lazy" decoding="async"></picture><figcaption>An answer from the on-device model</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Ask <span class="say">What is overdue?</span> on Summary, then ask the same from the Home page and compare.</p>
+  </div>
+</section>
+
+<!-- ================================================================ SIRI -->
+<section id="siri" aria-labelledby="h-siri">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-siri">Siri and Shortcuts</h2>
+      <label class="tick"><input type="checkbox" data-tick="siri" data-group="siri"><span><span class="vh">Siri and Shortcuts: </span>Done</span></label>
+    </div>
+    <p>Say these to Siri. Each one is also an action under Hub in the Shortcuts app.</p>
+    <table class="phrases">
+      <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><td>&ldquo;Ask Hub&rdquo; or &ldquo;Ask Hub about Health&rdquo;</td><td>Siri reads the answer and who answered. By voice, Ask Hub only answers; it suggests no changes.</td></tr>
+        <tr><td>&ldquo;Open Health in Hub&rdquo;</td><td>Opens Home, Finance or Health.</td></tr>
+        <tr><td>&ldquo;Open Which card in Hub&rdquo;</td><td>Opens a screen by its name.</td></tr>
+        <tr><td>&ldquo;Add a to-do in Hub&rdquo;</td><td>Siri asks for what it needs. &ldquo;Add a reminder in Hub&rdquo; and &ldquo;Add an event in Hub&rdquo; work the same way.</td></tr>
+        <tr><td>&ldquo;Add an item to my move-in list in Hub&rdquo;</td><td>Adds the item, and its research starts.</td></tr>
+        <tr><td>&ldquo;Complete a to-do in Hub&rdquo;</td><td>Marks one of Hub's to-dos done; Siri asks which one.</td></tr>
+        <tr><td>&ldquo;Update health reminders in Hub&rdquo;</td><td>Prepares the checkpoint reminders and asks before it changes them.</td></tr>
+        <tr><td>&ldquo;Move a reminder in Hub&rdquo;</td><td>Siri asks which reminder. Moves are easier in Ask Hub: ask, then tap Apply.</td></tr>
+      </tbody>
+    </table>
+    <p class="try"><b>Try it</b>Say <span class="say">Open Health in Hub</span>, then <span class="say">Ask Hub about Health</span>.</p>
+  </div>
+</section>
+
+<!-- ================================================================ WIDGETS -->
+<section id="widgets" aria-labelledby="h-widgets">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-widgets">Widgets</h2>
+      <label class="tick"><input type="checkbox" data-tick="widgets" data-group="widgets"><span><span class="vh">Widgets: </span>Done</span></label>
+    </div>
+    <p>The <span class="ui">Hub dashboard</span> widget shows Home, Finance and Health with their source dates and progress at a glance. It comes in medium and large sizes on iPhone, and extra large on iPad.</p>
+    <p>Tap an area on the widget to open it in Hub; tap anywhere else to open Summary.</p>
+    <p class="try"><b>Try it</b>Touch and hold the Home Screen, add a widget, search for Hub, and choose the large size.</p>
+  </div>
+</section>
+
+<!-- ================================================================ IPAD -->
+<section id="ipad" aria-labelledby="h-ipad">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-ipad">iPad</h2>
+      <label class="tick"><input type="checkbox" data-tick="ipad" data-group="ipad"><span><span class="vh">iPad: </span>Done</span></label>
+    </div>
+    <p>On iPad, Summary, Outlook and Browse sit in the bar at the top in portrait and in a sidebar in landscape. In landscape the pages use two columns: Summary puts Pinned beside Up Next, Outlook puts the flower beside your areas, and Browse shows more categories across.</p>
+    <p>Each iPad keeps its own copy of your plan.</p>
+    <p class="try"><b>Try it</b>Turn the iPad to landscape on Outlook and see the flower move beside your areas.</p>
+  </div>
+</section>
+
+<!-- ================================================================ GUIDE AND TOUR -->
+<section id="guide" aria-labelledby="h-guide">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-guide">The Guide and the tour</h2>
+      <label class="tick"><input type="checkbox" data-tick="guide" data-group="guide"><span><span class="vh">The Guide and the tour: </span>Done</span></label>
+    </div>
+    <p class="route"><b>Get there</b>Browse &rsaquo; How to use Hub, 2 taps. The tour: avatar &rsaquo; Take the Tour, then the whole tour or one part, 3 taps.</p>
+    <p><span class="ui">How to use Hub</span> is the Guide inside the app, one chapter per part of Hub; it is also under Help in Settings. Every page also ends with <span class="ui">How to use this page</span> in its About section.</p>
+    <p>The tour walks through Hub basics, then Home, Finance and Health, on your own plan. It only moves between pages and never changes anything. <span class="ui">Next</span> and <span class="ui">Back</span> move between steps, <span class="ui">Skip Tour</span> stops it, and <span class="ui">How this works</span>, at the end of the Home, Finance and Health pages, plays that area's part again.</p>
+    <div class="shots">
+      <figure class="shot"><picture><source srcset="img/tour-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/tour-light.jpg" width="360" height="722" alt="A tour step on Summary: a card titled Summary, Outlook and Browse with Next, Back and Skip Tour." loading="lazy" decoding="async"></picture><figcaption>A tour step</figcaption></figure>
+      <figure class="shot"><picture><source srcset="img/guide-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/guide-light.jpg" width="360" height="783" alt="The Guide, How to use Hub, listing its chapters." loading="lazy" decoding="async"></picture><figcaption>The Guide's chapters</figcaption></figure>
+    </div>
+    <p class="try"><b>Try it</b>Scroll to the end of the Health page and tap <span class="ui">How this works</span>.</p>
+  </div>
+</section>
+
+<!-- ================================================================ ROUTINE -->
+<section id="routine" aria-labelledby="h-routine">
+  <div class="card">
+    <div class="head">
+      <h2 id="h-routine">A monthly routine</h2>
+      <label class="tick"><input type="checkbox" data-tick="routine" data-group="routine"><span><span class="vh">A monthly routine: </span>Done</span></label>
+    </div>
+    <p>Hub stays useful when it is fed once a month. Pick a fixed day, such as the day after your loan statement arrives, and go through this list.</p>
+    <ol>
+      <li><strong>Check the loan rate.</strong> Browse &rsaquo; Loan &amp; draws &rsaquo; Check the rate: No change, or the new rate from the day it applies. On the same day each month the check never comes due.</li>
+      <li><strong>Log the loan statement.</strong> Under Loan account, add the month's interest and mark it paid once you have paid it. Mark any new release as drawn.</li>
+      <li><strong>Import card statements.</strong> Browse &rsaquo; Import statement, under Quick Log, then check the rows against the printed total and save. This needs your hub.</li>
+      <li><strong>Tidy the roadmap.</strong> On Money roadmap, mark done or skip anything dated before today.</li>
+      <li><strong>Keep the sprint honest.</strong> Tick each checkpoint on the day it is done, and record weight and measurements in Apple Health, not Hub.</li>
+      <li><strong>Read Outlook.</strong> Anything on Watch or Behind has its reason beside it; tap it to open the page to fix.</li>
+    </ol>
+    <p class="try"><b>Try it</b>Add a monthly repeating reminder in Reminders for the day you picked, called &ldquo;Hub monthly&rdquo;.</p>
+  </div>
+</section>
+
+<!-- ================================================================ WHERE -->
+<section id="where" aria-labelledby="h-where">
+  <div class="card">
+    <h2 id="h-where">Where is it?</h2>
+    <p>Taps are counted from Summary, the screen Hub opens on.</p>
+    <table class="where">
+      <thead><tr><th scope="col">The question</th><th scope="col">The route</th><th scope="col" class="taps">Taps</th></tr></thead>
+      <tbody>
+        <tr><td class="q">What needs me this week?</td><td class="r">Summary &rsaquo; Up Next</td><td class="taps zero">0</td></tr>
+        <tr><td class="q">Which sprint day is it?</td><td class="r">Summary &rsaquo; Pinned</td><td class="taps zero">0</td></tr>
+        <tr><td class="q">Where does cash run lowest?</td><td class="r">Summary &rsaquo; Finance chip</td><td class="taps one">1</td></tr>
+        <tr><td class="q">Ask a question</td><td class="r">Summary &rsaquo; sparkle</td><td class="taps one">1</td></tr>
+        <tr><td class="q">Is anything off track?</td><td class="r">Outlook</td><td class="taps one">1</td></tr>
+        <tr><td class="q">How far am I from debt-free?</td><td class="r">Outlook &rsaquo; Debt-free</td><td class="taps">2</td></tr>
+        <tr><td class="q">What is the next house step?</td><td class="r">Browse &rsaquo; To-dos</td><td class="taps">2</td></tr>
+        <tr><td class="q">How much of the loan is drawn?</td><td class="r">Browse &rsaquo; Loan &amp; draws</td><td class="taps">2</td></tr>
+        <tr><td class="q">Has the loan rate changed?</td><td class="r">Browse &rsaquo; Loan &amp; draws &rsaquo; Check the rate</td><td class="taps">3</td></tr>
+        <tr><td class="q">When does my EMI start, and how long does it run?</td><td class="r">Browse &rsaquo; Loan &amp; draws &rsaquo; Bank's repayment schedule</td><td class="taps">3</td></tr>
+        <tr><td class="q">Where is a paper kept?</td><td class="r">Browse &rsaquo; Ownership &amp; documents</td><td class="taps">2</td></tr>
+        <tr><td class="q">What have I paid for construction?</td><td class="r">Browse &rsaquo; Construction &amp; payments</td><td class="taps">2</td></tr>
+        <tr><td class="q">Am I on course for my debt-free goal?</td><td class="r">Browse &rsaquo; Home loan</td><td class="taps">2</td></tr>
+        <tr><td class="q">What money is due this month?</td><td class="r">Browse &rsaquo; Money roadmap</td><td class="taps">2</td></tr>
+        <tr><td class="q">Which card should I use?</td><td class="r">Browse &rsaquo; Cards &amp; rewards &rsaquo; Which card</td><td class="taps">3</td></tr>
+        <tr><td class="q">What is on today?</td><td class="r">Browse &rsaquo; Today</td><td class="taps">2</td></tr>
+        <tr><td class="q">When is the next checkpoint?</td><td class="r">Browse &rsaquo; Checkpoints</td><td class="taps">2</td></tr>
+        <tr><td class="q">Restart the sprint</td><td class="r">Browse &rsaquo; Checkpoints &rsaquo; Sprint start</td><td class="taps">3</td></tr>
+        <tr><td class="q">What is left to buy?</td><td class="r">Browse &rsaquo; Move-in shopping</td><td class="taps">2</td></tr>
+        <tr><td class="q">Add something to buy</td><td class="r">Browse &rsaquo; Move-in shopping &rsaquo; Add item</td><td class="taps">3</td></tr>
+        <tr><td class="q">Read the in-app Guide</td><td class="r">Browse &rsaquo; How to use Hub</td><td class="taps">2</td></tr>
+        <tr><td class="q">Take the tour again</td><td class="r">Avatar &rsaquo; Take the Tour &rsaquo; The whole tour</td><td class="taps">3</td></tr>
+        <tr><td class="q">Connect your hub</td><td class="r">Avatar &rsaquo; Hub connection</td><td class="taps">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Hub 3.2, build 29. The pictures show made-up demo data, not anyone's plan.</p>
+  <p><button type="button" class="reset" id="reset">Clear my ticks</button></p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "hub-getting-started-v1";
+  var store = null;
+  try {
+    store = window.localStorage;
+    var probe = KEY + "-probe";
+    store.setItem(probe, "1");
+    store.removeItem(probe);
+  } catch (e) {
+    store = null;
+  }
+  if (!store) document.documentElement.className += " no-storage";
+
+  var state = {};
+  if (store) {
+    try { state = JSON.parse(store.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  }
+  function save() {
+    if (!store) return;
+    try { store.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked: ticks live for this visit only */ }
+  }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-tick]"));
+  var doneEl = document.getElementById("done-count");
+  var totalEl = document.getElementById("total-count");
+  var fill = document.getElementById("meter-fill");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[data-group]"));
+
+  function update() {
+    var done = 0, groups = {};
+    boxes.forEach(function (box) {
+      var g = box.getAttribute("data-group");
+      groups[g] = groups[g] || { done: 0, total: 0 };
+      groups[g].total += 1;
+      if (box.checked) { done += 1; groups[g].done += 1; }
+    });
+    doneEl.textContent = String(done);
+    totalEl.textContent = String(boxes.length);
+    fill.style.width = (boxes.length ? Math.round(done * 100 / boxes.length) : 0) + "%";
+    links.forEach(function (link) {
+      var g = groups[link.getAttribute("data-group")];
+      var stateEl = link.querySelector(".state");
+      if (!g || !stateEl) return;
+      var complete = g.done === g.total;
+      link.classList.toggle("is-done", complete);
+      stateEl.textContent = complete ? "Done" : (g.total > 1 ? g.done + " of " + g.total : "");
+    });
+  }
+
+  boxes.forEach(function (box) {
+    box.checked = state[box.getAttribute("data-tick")] === true;
+    box.addEventListener("change", function () {
+      var key = box.getAttribute("data-tick");
+      if (box.checked) state[key] = true; else delete state[key];
+      save();
+      update();
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("Clear every tick on this page?")) return;
+    state = {};
+    boxes.forEach(function (box) { box.checked = false; });
+    save();
+    update();
+  });
+
+  var toc = document.getElementById("toc");
+  Array.prototype.forEach.call(toc.querySelectorAll("a"), function (a) {
+    a.addEventListener("click", function () { toc.open = false; });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && toc.open) { toc.open = false; toc.querySelector("summary").focus(); }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
